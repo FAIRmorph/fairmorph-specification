@@ -33,17 +33,20 @@ This chapter states how FAIRmorph shows that it does what the specification says
 
 | Repository | Runs on | Platforms | Checks |
 |---|---|---|---|
-| Engine | every pull request; on demand | Linux, Windows, macOS (Apple Silicon); Python 3.11, the lowest supported version | Tests with line and branch coverage and a lower bound; lint and format; dependency locks |
+| Engine | every pull request and every push to `main`; on demand | Linux, Windows, macOS (Apple Silicon); Python 3.11, the lowest supported version | Tests with line and branch coverage and a lower bound; lint and format; dependency locks; on pull requests also the Workbench's Engine CLI integration and the real-data validation from their `main` against the Engine commit under review, shown but not required |
 | Engine publishing | on demand, started by the maintainer; today only to TestPyPI ([4.9](04-architecture.md#49-distribution) (4)) | Linux, Windows, macOS | Wheel and sdist built once; the wheel installed from the hashed locks and started (`handshake`) on every platform; upload after the maintainer's approval through Trusted Publishing; the uploaded wheel compared with the build and installed from the index |
-| Workbench | every pull request | Linux, Windows | Front-end checks and tests with coverage and lower bounds; Rust tests with the Engine subprocess; tools lock; integration scripts against the pinned Engine and the check of the bundled example against its source in Validations (when Engine pin, example or Engine boundary change); the bundled Engine built and run through the example with both answers (when Engine pin, packaging or example change) |
+| Workbench | every pull request and every push to `main` | Linux, Windows | Front-end checks and tests with coverage and lower bounds; Rust tests with the Engine subprocess; tools lock; integration scripts against the pinned Engine and the check of the bundled example against its source in Validations; the bundled Engine built and run through the example with both answers |
 | Workbench release | every published release; on demand without publishing | Linux, Windows | Tag equals the package version; Engine tests (Linux); example checksums; Engine bundle, a start of the bundled Engine (`handshake`) and a run of it through the example with both answers, on Windows also from the portable ZIP; the recorded Engine commit inside the package |
-| Validations | every push and pull request | Linux | Real-data validation; documentation links, result figures and the Engine pin named in the documentation |
-| Website | every pull request | Linux | Build and the checks of [9.2](#92-tests) |
+| Validations | every pull request and every push to `main` | Linux | Real-data validation; documentation links, result figures and that the documentation points to `ENGINE_REVISION` instead of naming a commit |
+| Website | every pull request and every push to `main` | Linux | Build and the checks of [9.2](#92-tests) |
 | Specification | every push to `main` and every pull request | Linux | Links within and between the chapters and their anchors; the version named in the index, in [1.7](01-overview.md#17-versioning) and in the changelog |
+| Organisation (`.github`) | every pull request and every push to `main` | Linux | Tests of the software metadata generator |
+
+Every repository has one required check, `required`, which passes only when every other job of its CI passed. On `main` every commit gets its own run, which is never cancelled, so that every commit carries its own result ([9.1](#91-what-counts-as-evidence) (2)).
 
 Each run shows its result in its job summary on GitHub: the Engine's line and branch coverage, the Workbench's front-end coverage and the checks of a real-data validation, each with the commit it belongs to ([9.1](#91-what-counts-as-evidence) (2)). Coverage counts every module, also those without tests, so the figure shows what is not covered. A lower bound in the repository – `fail_under` in the Engine's `pyproject.toml`, `thresholds` in the Workbench's `vitest.config.ts` – fails CI when coverage falls below it; the bound is raised as tests are added and is not lowered to let a change pass. Coverage shows which code a test ran, not that the test checks the right thing; it does not replace the evidence of [9.1](#91-what-counts-as-evidence) (1).
 
-The maintainer merges pull requests when their checks pass and publishes releases.
+The maintainer releases every pull request and publishes releases. Follow-up updates of the automation app and Dependabot updates of patch and minor versions merge automatically when every required check passes ([9.4](#94-pins-and-reproducible-builds) (7), [ADR 26](10-architecture-decisions.md#adr-26--follow-up-updates-merge-by-fixed-rules)).
 
 ## 9.4 Pins and reproducible builds
 
@@ -53,6 +56,7 @@ The maintainer merges pull requests when their checks pass and publishes release
 4. The example the Workbench bundles is a copy of the example kit in Validations. `example.json` names the source commit and the SHA-256 of every file; CI checks the copy against both.
 5. A validation pins the dataset's upstream repository at one commit and records the SHA-256 of every upstream file and published reference it uses. The example data are byte-identical to the upstream files, and the validation checks this against the upstream Git objects.
 6. Results are not promised byte-identical across platforms unless a test states it ([2.6](02-principles.md#26-reproducible-immutable-runs) (4)).
+7. The pins follow automatically. After a push to `main` of the Engine whose checks passed, the FAIRmorph automation app opens a pull request in the Workbench and in Validations that sets `ENGINE_REVISION` to that commit and regenerates what follows from it: the Workbench's tools lock (2) and the software metadata. After a push to `main` of Validations that changes the example kit, it opens one in the Workbench that copies the example (4). Such a pull request merges when every required check passes and only while it changes nothing else; otherwise it stays open for the maintainer ([ADR 26](10-architecture-decisions.md#adr-26--follow-up-updates-merge-by-fixed-rules)). A test result still belongs to one pinned commit.
 
 ## 9.5 Real-data validation
 
