@@ -25,7 +25,7 @@ A change is done when:
 4. CI passes on Linux and Windows;
 5. documentation and README status reflect the result, including what is deliberately not covered.
 
-Spec v0.1 is reached when the demonstrator path of [1.4](01-overview.md#14-scope) meets these criteria end to end.
+The demonstrator of [1.4](01-overview.md#14-scope) is done when its whole path, from installing the Workbench to the changed answer, meets these criteria end to end.
 
 ## 3.4 Evidence
 

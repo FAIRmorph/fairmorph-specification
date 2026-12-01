@@ -28,9 +28,9 @@ Terms as this specification uses them, in alphabetical order. The section in bra
 
 **Dataset description** – Title, creators, abstract, licence and language of a dataset, stored as approved revisions. An input of exports, not of RUNs ([5.7](05-lifecycles.md#57-export) (3)).
 
-**Demonstrated / Partial / Planned** – The status vocabulary for capabilities. *Demonstrated* means shown in the proof of concept and covered by tests, not ready for productive use ([1.6](01-overview.md#16-conventions)).
+**Demonstrated / Partial / Planned** – The status vocabulary for capabilities. *Demonstrated* means shown in the proof of concept and covered by tests, not ready for productive use; *Partial*, some parts demonstrated and the rest planned; *Planned*, specified here and not yet implemented ([1.6](01-overview.md#16-conventions)).
 
-**Demonstrator** – The vertical proof of concept that accompanies Specification v0.1: one continuous path through the Workbench with the bundled CS-PHOC example ([1.4](01-overview.md#14-scope)).
+**Demonstrator** – The vertical proof of concept that accompanies this specification: one continuous path through the Workbench with the bundled CS-PHOC example ([1.4](01-overview.md#14-scope)).
 
 **Engine** – The headless Python component that owns import, decisions, processing, RUNs, verification, exports and the contracts; usable from the command line and from Python ([4.1](04-architecture.md#41-components-and-responsibilities)).
 
