@@ -35,8 +35,9 @@ Rules for this chapter:
 | [23](#adr-23--the-engine-derives-steps-and-mappings-from-answers) | The Engine derives steps and mappings from answers | [5.9](05-lifecycles.md#59-guided-dialog) (5) |
 | [24](#adr-24--the-python-interface-is-the-protocol) | The Python interface is the protocol | [4.10](04-architecture.md#410-python-interface) |
 | [25](#adr-25--vocabulary-references-are-confirmed-properties-of-a-field-definition) | Vocabulary references are confirmed properties of a field definition | [5.13](05-lifecycles.md#513-vocabulary-references) |
+| [26](#adr-26--follow-up-updates-merge-by-fixed-rules) | Follow-up updates merge by fixed rules | [9.3](09-quality-and-evidence.md#93-continuous-integration), [9.4](09-quality-and-evidence.md#94-pins-and-reproducible-builds) (7) |
 
-Records 1–19 are accepted with Specification v0.1. Records 20–25 are accepted with Specification v0.2.
+Records 1–19 are accepted with Specification v0.1. Records 20–25 are accepted with Specification v0.2. Record 26 is not yet part of a released version.
 
 ## ADR 1 – Headless Engine, thin Workbench
 
@@ -274,6 +275,8 @@ Records 1–19 are accepted with Specification v0.1. Records 20–25 are accepte
 
 **Consequences.** The Workbench packages are large. Builds are unsigned until code signing is in place, and the warnings on first start are documented. The Engine runs on macOS as a Python package, and its CI tests macOS. Changing the Engine of a release or a dependency is a reviewed change of a pin or a lock.
 
+How a pin follows the Engine between releases is refined by [ADR 26](#adr-26--follow-up-updates-merge-by-fixed-rules).
+
 ## ADR 19 – Vertical slices, no backward compatibility before Spec 1.0
 
 **Context.** FAIRmorph is a prototype with one maintainer. Migration code for experimental formats costs more than it saves. At the same time, evidence that exists must never be reinterpreted silently.
@@ -368,3 +371,23 @@ Records 1–19 are accepted with Specification v0.1. Records 20–25 are accepte
 - *References required for every field.* Most source data have no such description yet; a missing reference must not block a RUN.
 
 **Consequences.** Field definitions become readable by machines without changing how a RUN reads values. The Engine bundles vocabulary extracts with their source and checksum ([7.3](07-contracts.md#73-standard-schemas)). Properties for which no standard has a term stay values of the rule file contract with a readable explanation.
+
+## ADR 26 – Follow-up updates merge by fixed rules
+
+**Context.** Workbench and Validations pin one Engine commit, the Workbench bundles a copy of the example kit of Validations, and every repository uses shared workflows of FAIRmorph/.github. Each change upstream needed a pull request downstream that only moved a reference and was merged by hand – about a quarter of all pull requests – although the change itself had already been merged and checked in its own repository. Dependency updates of patch and minor versions were merged the same way.
+
+**Decision.** Two kinds of pull requests merge without a person reading them, when every required check of the repository passes ([9.3](09-quality-and-evidence.md#93-continuous-integration)):
+
+1. *Follow-up updates of the FAIRmorph automation app.* After a change to the Engine, to the example kit of Validations or to FAIRmorph/.github has been merged and has passed its checks there, the app updates the pin (`ENGINE_REVISION`), the copy of the example or the reference to FAIRmorph/.github in the repositories that depend on it, together with the files generated from them ([9.4](09-quality-and-evidence.md#94-pins-and-reproducible-builds) (7)). A rule checked on every pull request switches the automatic merge off when a commit does not come from the app or a file outside the repository's list changes.
+2. *Dependabot updates of patch and minor versions*, at the earliest three days after their release.
+
+Every other change is released by the maintainer, and so is every release. The Engine's pull requests also run the Workbench integration and the real-data validation, each from the `main` branch of its repository, against the Engine commit under review; this run is shown but not required, so that an intentionally incompatible Engine change can merge first.
+
+**Rejected alternatives.**
+
+- *Merging every follow-up by hand.* It adds a manual step to a change that was already checked, and pins fall behind.
+- *Following the Engine's `main` without a pin.* A test result would no longer belong to one Engine commit ([3.4](03-development-policy.md#34-evidence) (2)), and a release could not name the Engine it bundles.
+- *One repository for Engine, Workbench and Validations.* The Engine stays usable on its own ([ADR 1](#adr-1--headless-engine-thin-workbench)).
+- *Automatic merges of major dependency versions.* They change interfaces; the maintainer decides.
+
+**Consequences.** This is an efficiency measure, not less oversight of content: a follow-up moves a reference to a change that was merged and checked in its own repository, and before it merges the same checks run as for every other change – for the Workbench including the bundled Engine run through the example with both answers. Dependency updates are the exception: the maintainer does not read the code of third-party releases; the waiting period and the checks are the safeguard. Every pin, example copy and dependency version on `main` is still one commit that a test result belongs to, and a release still bundles exactly one pinned Engine commit and is started by the maintainer. A follow-up that does not pass stays open and shows which repository needs a change. The rules are public in the [AI policy](https://github.com/FAIRmorph/.github/blob/main/AI_POLICY.md#automated-updates).
