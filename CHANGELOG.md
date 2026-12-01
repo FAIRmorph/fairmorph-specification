@@ -7,7 +7,8 @@ Versions of the FAIRmorph Specification ([1.7](spec/01-overview.md#17-versioning
 - Follow-up updates merge by fixed rules (ADR 26): the automation app updates Engine pins, the example copy and references to FAIRmorph/.github; they and Dependabot updates of patch and minor versions merge when every required check passes (9.3, 9.4 (7)).
 - CI runs on every push to `main` in every repository, with one required check `required`; Engine pull requests also show the Workbench integration and the real-data validation against the Engine commit under review (9.3).
 - A release of the Engine or the Workbench keeps its evidence as attested release files: test reports, coverage and, for the Engine, the real-data validation of the released commit; READMEs show the latest CI run on `main` as a badge (9.3).
-- *Partial* and *Planned* are defined with *Demonstrated* (1.6).
+- *Partial* and *Planned* are defined with *Demonstrated* (1.6, glossary).
+- The demonstrator is done when its whole path meets the definition of done; no specification version is tied to it (1.4, 3.3, glossary).
 
 ## v0.2 – 2026-11-30
 
