@@ -1,6 +1,6 @@
 # FAIRmorph Specification
 
-[![Specification checks on main](https://github.com/FAIRmorph/fairmorph-specification/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/FAIRmorph/fairmorph-specification/actions/workflows/check.yml?query=branch%3Amain+event%3Apush)
+[![CI on main](https://github.com/FAIRmorph/fairmorph-specification/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/FAIRmorph/fairmorph-specification/actions/workflows/check.yml?query=branch%3Amain+event%3Apush)
 
 **What FAIRmorph does and guarantees, and why it is built this way.**
 
