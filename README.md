@@ -1,5 +1,7 @@
 # FAIRmorph Specification
 
+[![Specification checks on main](https://github.com/FAIRmorph/fairmorph-specification/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/FAIRmorph/fairmorph-specification/actions/workflows/check.yml?query=branch%3Amain+event%3Apush)
+
 **What FAIRmorph does and guarantees, and why it is built this way.**
 
 The specification is the reference for the [FAIRmorph Engine](https://github.com/FAIRmorph/fairmorph-engine), the [Workbench](https://github.com/FAIRmorph/fairmorph-workbench) and their documentation: principles and invariants, architecture, lifecycles, domain model, contracts, exports, quality and evidence, and the architecture decisions. It describes the target design and marks what the current proof of concept demonstrates and what is planned.
