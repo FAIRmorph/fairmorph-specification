@@ -73,7 +73,7 @@ FAIRmorph complements existing tools and standards; it does not replace them. Op
 
 The key words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT** and **MAY** are used as described in RFC 2119.
 
-This specification describes the target design and the scope of the current demonstrator ([1.4](#14-scope)). Which parts are implemented is reported in each repository's README with one status vocabulary: **Demonstrated** (shown in the proof of concept and covered by tests, not ready for productive use), **Partial** and **Planned**.
+This specification describes the target design and the scope of the current demonstrator ([1.4](#14-scope)). Which parts are implemented is reported in each repository's README with one status vocabulary: **Demonstrated** (shown in the proof of concept and covered by tests, not ready for productive use), **Partial** (some parts demonstrated, the rest planned) and **Planned** (specified here, not yet implemented).
 
 ## 1.7 Versioning
 
